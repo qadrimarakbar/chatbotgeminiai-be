@@ -1,0 +1,114 @@
+### GET Auth
+GET http://localhost:3000
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+### GET data from Gemini AI
+GET http://localhost:3000/geminiai
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+### GET detail
+GET http://localhost:3000/geminiai/25
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+### Create new instruction
+POST http://localhost:3000/geminiai
+Content-Type: application/json
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+{
+    "name": "Bot Student"
+}
+
+### Update instruction
+PUT http://localhost:3000/geminiai/25
+Content-Type: application/json
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+{
+    "name": "Coffee Shop Instruction",
+    "instruction": "Updated example for Gemini AI",
+    "loadHistorical": 3,
+    "model": "gemini-1.5-pro",
+    "apiKey": "AIzaSyCUMHyHKkEo337DecrAEzx3IfmZRavKs9k"
+}
+
+### Delete instruction
+DELETE http://localhost:3000/geminiai/15
+Content-Type: application/json
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+### Response gemini AI
+POST http://localhost:3000/geminiai/response
+Content-Type: application/json
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+{
+    "geminiId": 7,
+    "sessionChat": "example-session-chat-id",
+    "prompt": "Halo selamat siang"
+}
+
+#################################################################
+### WhatsApp API
+### Generate WhatsApp session
+POST http://localhost:3000/whatsapp/init
+Content-Type: application/json
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+{
+    "sessionId": "qadri"
+}
+
+### List sessions
+GET http://localhost:3000/whatsapp/list-sessions
+Content-Type: application/json
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+### Create Bot
+POST http://localhost:3000/whatsapp/bot
+Content-Type: application/json
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+{
+    "name": "Bot Customer Service"
+}
+
+### List bots
+GET http://localhost:3000/whatsapp/bot
+Content-Type: application/json
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+### Detail Bot
+GET http://localhost:3000/whatsapp/bot/3
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+### Update Bot
+PUT http://localhost:3000/whatsapp/bot/3
+Content-Type: application/json
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+{
+    "name": "Bot Customer Edit 33",
+    "isDevelopment": false,
+    "debugPhone": null,
+    "geminiId": null
+}
+
+### Delete bot
+DELETE http://localhost:3000/whatsapp/bot/2
+Content-Type: application/json
+Authorization: Bearer {{$dotenv AUTH_TOKEN}}
+
+
+### WebHook / Open API
+
+## send wa
+POST http://localhost:3000/webhook/sendwa
+Content-Type: application/json
+Authorization: Bearer {{$dotenv API_TOKEN}}
+
+{
+    "to": "6281212043889",
+    "message": "hallow",
+    "sessionId": "20250614-221247-BIUge8QiXbMhcl5T3vrwwnOzcCF2"
+}

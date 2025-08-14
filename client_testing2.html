@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Socket.IO Test</title>
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+
+<body>
+
+    <div id="qr-container"></div>
+    <button onclick="requestSession()">Request Session</button>
+
+    <script>
+
+        const exampleToken = 'eyJhbGciOiJSUzI1NiIsImtpZCI6ImE0YTEwZGVjZTk4MzY2ZDZmNjNlMTY3Mjg2YWU5YjYxMWQyYmFhMjciLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiUWFkcmkgQWtiYXIiLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSi0xeTE4NFVtUENKNnZ5bEVOblZIMDNJYnVEQ0lRRW9VY1F4dUZ6Y1FJUm9EZ1AxRnA9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vYmlsbGluZy1zY2hlZHVsZSIsImF1ZCI6ImJpbGxpbmctc2NoZWR1bGUiLCJhdXRoX3RpbWUiOjE3NDkzNzQ5MjYsInVzZXJfaWQiOiJCSVVnZThRaVhiTWhjbDVUM3Zyd3duT3pjQ0YyIiwic3ViIjoiQklVZ2U4UWlYYk1oY2w1VDN2cnd3bk96Y0NGMiIsImlhdCI6MTc0OTg5ODAwNywiZXhwIjoxNzQ5OTAxNjA3LCJlbWFpbCI6InFhZHJpbWVuQGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTA5OTg2NDU3MDAzNjk1NTkwOTc5Il0sImVtYWlsIjpbInFhZHJpbWVuQGdtYWlsLmNvbSJdfSwic2lnbl9pbl9wcm92aWRlciI6Imdvb2dsZS5jb20ifX0.h9SxcF1bOIcRtvvc2oS0XGs6HcRz5ZJKKMD6Jvi1mB7sQTU0hs0e5CP_13Unb2JnmDv6qIHBTk3z5AeWZo72tD1qshH8VbthuVE4Ry5cChpCQTI-7hG_UOLHaQgEzC6TeWJCvEjpAd4aT1Pk4FeZYnGvADirrSPlV2IfL3jYseRywYRj1d5_22o88wqphKbsfes6oJfM16PIiGIm__TqzpRbJ4Wh94UJKP9xJ47v1Q_E6ovLxOWctNM4i9kvdANnAIuXqatEF3Z3LE1hTq2WYeQEY8ICxEFLtpWvKzQ4yGFnXpalXbyux0jnjdIlLjNknE2lmOVIRJDHDogIpvJWzQ';
+        const socket = io('http://localhost:3000/whatsapp', {
+            auth: {
+                token: exampleToken // Ambil dari Firebase client SDK
+            }
+        });
+
+        const exampleSession = 'qadri';
+
+        socket.on('qr/' + exampleSession, async (data) => {
+            console.log('QR Code:', data);
+
+            // Convert QR string ke image (menggunakan qrcode.js)
+            const qrImgUrl = await QRCode.toDataURL(data.qr);
+            document.getElementById('qr-container').innerHTML = `<img src="${qrImgUrl}" />`;
+        });
+
+        function requestSession() {
+            socket.emit('requestSession', {
+                sessionId: exampleSession
+            });
+        }
+    </script>
+</body>
+
+</html>

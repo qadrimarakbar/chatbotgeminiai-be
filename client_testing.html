@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Socket.IO Test</title>
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+
+<body>
+    <input id="input" placeholder="Type a message..." />
+    <button onclick="sendMessage()">Send</button>
+
+    <ul id="messages"></ul>
+
+    <script>
+
+        const exampleToken = '';
+
+        const exampleSession = 'session'; // Ganti dengan session yang sesuai jika diperlukan
+
+        const socket = io('http://localhost:3000', {
+            auth: {
+                token: exampleToken // Ambil dari Firebase client SDK
+            }
+        });
+
+        socket.on('connect', () => {
+            console.log('Connected to server');
+
+            socket.on('sendMessageResponse/' + exampleSession, (data) => {
+                console.log('Message from server:', data);
+                const li = document.createElement('li');
+                li.textContent = data.message;
+                document.getElementById('messages').appendChild(li);
+            });
+        });
+
+        function sendMessage() {
+            const input = document.getElementById('input');
+            const message = input.value;
+            socket.emit('sendMessage', {
+                geminiId: 11,
+                sessionChat: exampleSession,
+                prompt: message
+            });
+            input.value = '';
+        }
+    </script>
+</body>
+
+</html>
